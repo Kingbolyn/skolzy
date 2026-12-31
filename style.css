@@ -223,7 +223,7 @@ dialog .find{background:none;margin-bottom:6px}
   .hero{height:calc(100svh - 126px);min-height:600px}
   .sky{flex-direction:column;gap:16px}.sky .lead{font-size:16px;margin-top:9px}
   .now{text-align:left;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.now .pick{margin:0}.now b{font-size:25px;margin:0}
-  .deal{flex-direction:column;align-items:stretch;gap:14px;bottom:18px}.deal .row{gap:10px}.deal .amts{flex:1 1 100%}.amts label{flex:1}.amts span{padding:0 6px}.deal .btn{flex:1}
+  .deal{flex-direction:column;align-items:stretch;gap:14px;bottom:18px}.deal .row{gap:10px}.deal .amts{flex:1 1 100%}.amts label{flex:1}.amts span{padding:0 6px}.deal .btn{flex:1;padding:0 12px;white-space:nowrap}
   .day-b{flex-direction:column;align-items:stretch}
   .wal{min-height:420px}.wal-b{display:grid;grid-template-columns:1fr 1fr}.wal-b .btn{padding:0 10px;font-size:15px}.wal-b .btn:last-child{grid-column:1/-1}
   .chart{margin:0 calc(var(--pad)*-1);border-radius:0;padding-left:var(--pad)}.chart-c{height:330px}.chart-b .seg{width:100%;overflow-x:auto}.chart-b .seg button{flex:1;padding:0 8px}

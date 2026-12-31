@@ -186,7 +186,7 @@ start(){
   const card=()=>{
     const h=S.hero&&held(S.hero.c)>=S.hero.n*.999||S.hero?.sold?S.hero:(S.hero=null);
     if(!h)deal.innerHTML=`<div><h2>Put some practice money on it.</h2><p>You have ${usd(S.cash)} to spend.</p></div><div class="row"><div class="amts" role="radiogroup" aria-label="Amount">${[100,500,2500].map(a=>`<label><input type="radio" name="amt" value="${a}" ${a===amount?'checked':''}><span>${usd(a,0)}</span></label>`).join('')}</div><button class="btn white" data-do="buy">Buy ${C[heroC].name}</button></div>`;
-    else if(!h.sold)deal.innerHTML=`<div><h2>You bought ${usd(h.usd)} of ${C[h.c].name} at ${px(h.p)}.</h2><p id="hw"></p></div><div class="row"><button class="btn white" data-do="sell">Sell it back</button><a class="btn clear" href="#/trade/${h.c}">Open the full chart</a></div>`;
+    else if(!h.sold)deal.innerHTML=`<div><h2>You bought ${usd(h.usd)} of ${C[h.c].name} at ${px(h.p)}.</h2><p id="hw"></p></div><div class="row"><button class="btn white" data-do="sell">Sell it back</button><a class="btn clear" href="#/trade/${h.c}">Open the chart</a></div>`;
     else deal.innerHTML=`<div><h2>${Math.abs(h.gain)<.005?'You came out even.':`You ${h.gain<0?'lost':'made'} ${usd(Math.abs(h.gain))}.`}</h2><p>You paid ${usd(h.usd)} and got ${usd(h.usd+h.gain)} back. That is one whole trade.</p></div><div class="row"><button class="btn white" data-do="again">Try another</button><a class="btn clear" href="#/wallet">See it in your wallet</a></div>`;
     nums();};
   deal.onchange=e=>{amount=+e.target.value;};
