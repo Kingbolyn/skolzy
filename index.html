@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skolzy | Professional Crypto Trading Platform</title>
+<title>Skolzy | A crypto trading demo</title>
+<meta name="description" content="Practise trading twelve coins with simulated prices and a practice balance. A demo by Apex Code Studio: no real money moves.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -370,6 +371,23 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
 @media(max-width:900px){.hero-content{grid-template-columns:1fr}.hero-text h1{font-size:40px}.trade-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.nav-links{display:none}.trade-stats{grid-template-columns:1fr}.wallet-overview{grid-template-columns:1fr}}
 .site-credit{padding:28px 24px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
+.demo-chip{font-size:12px;font-weight:700;color:var(--bg);background:var(--warn);border-radius:6px;padding:3px 9px;margin-left:-22px}
+.nav-links a,.tabbar a{outline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--p)}
+.chart-body canvas{width:auto!important;touch-action:pan-y;display:block}
+.tabbar{display:none}
+.hist-section{overflow-x:auto}
+@media(max-width:1200px){.trade-grid{height:auto}.chart-body{height:440px;flex:none}.mkt-list{max-height:260px}}
+@media(max-width:600px){
+  body{padding-bottom:72px}
+  .tabbar{position:fixed;inset:auto 0 0;z-index:998;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(11,15,26,.97);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 10px;font-size:12px;color:var(--muted);text-decoration:none}
+  .tabbar i{font-size:17px}.tabbar a.active{color:var(--p)}
+  .navbar{padding:0 14px}.nav-left{gap:30px}.wallet-btn{padding:9px 12px}
+  .trade-stats{grid-template-columns:repeat(2,1fr);gap:10px}.chart-body{height:340px;padding:12px}
+  .hist-table{min-width:680px}.toast{bottom:88px!important}
+}
+@media(prefers-reduced-motion:reduce){.ticker-inner{animation:none;padding-left:0}}
 .site-credit a{color:var(--p);text-decoration:none}
 .site-credit a:hover{text-decoration:underline}
 </style>
@@ -386,23 +404,19 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
   <div class="nav-container">
     <div class="nav-left">
       <div class="logo" onclick="nav('home')"><i class="fas fa-cube"></i>Skolzy</div>
+      <span class="demo-chip">Demo</span>
       <ul class="nav-links">
-        <li><a class="active" onclick="nav('home')">Home</a></li>
-        <li><a onclick="nav('trade')">Trade</a></li>
-        <li><a onclick="nav('markets')">Markets</a></li>
-        <li><a onclick="nav('earn')">Earn</a></li>
-        <li><a onclick="nav('wallet-sec')">Wallet</a></li>
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#trade">Trade</a></li>
+        <li><a href="#markets">Markets</a></li>
+        <li><a href="#earn">Earn</a></li>
+        <li><a href="#wallet-sec">Wallet</a></li>
       </ul>
     </div>
     <div class="nav-right">
-      <div class="icon-btn" onclick="showNotifs()" title="Notifications">
-        <i class="fas fa-bell"></i>
-        <span class="badge" id="notifBadge">3</span>
-      </div>
-      <div class="icon-btn" title="Settings"><i class="fas fa-cog"></i></div>
       <button class="wallet-btn" id="walletBtn" onclick="openWalletModal()">
         <i class="fas fa-wallet"></i>
-        <span id="walletText">Connect Wallet</span>
+        <span id="walletText">Practice wallet</span>
       </button>
     </div>
   </div>
@@ -415,13 +429,13 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
     <div class="hero-grid-lines"></div>
     <div class="hero-content">
       <div class="hero-text">
-        <div class="hero-tag"><span class="blink"></span>Live Market — 24/7 Trading</div>
-        <h1>Next-Gen <em>Crypto Trading</em> Platform</h1>
-        <p>Institutional-grade tools, AI-powered signals, and sub-millisecond execution for every trader.</p>
+        <div class="hero-tag">Demo platform, simulated prices</div>
+        <h1>Practise <em>crypto trading</em> before it costs you</h1>
+        <p>Twelve coins, a moving market and a practice balance to spend. No real money moves here, so you can learn what every button does.</p>
         <div class="hero-stats">
-          <div class="hstat"><h3 id="heroVol">$2.4B+</h3><p>24h Volume</p></div>
-          <div class="hstat"><h3>12M+</h3><p>Active Traders</p></div>
-          <div class="hstat"><h3>0.02%</h3><p>Lowest Fees</p></div>
+          <div class="hstat"><h3>12</h3><p>Coins to trade</p></div>
+          <div class="hstat"><h3>3</h3><p>Order types</p></div>
+          <div class="hstat"><h3>$0</h3><p>Real money at risk</p></div>
         </div>
         <div class="hero-btns">
           <button class="btn btn-primary" onclick="nav('trade')"><i class="fas fa-rocket"></i>Start Trading</button>
@@ -455,16 +469,16 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
 
   <section class="features">
     <div class="sec-hdr">
-      <h2>Why Trade on <span style="color:var(--p)">Skolzy</span></h2>
-      <p>Professional tools designed for traders who demand the absolute best</p>
+      <h2>What you can <span style="color:var(--p)">try</span></h2>
+      <p>Everything below works in this demo, with simulated prices and a practice balance.</p>
     </div>
     <div class="feat-grid">
-      <div class="feat-card"><div class="feat-ico"><i class="fas fa-brain"></i></div><h3>AI-Powered Signals</h3><p>Advanced algorithms scan market patterns 24/7, delivering real-time trading signals and risk assessments with 87% accuracy.</p></div>
-      <div class="feat-card"><div class="feat-ico"><i class="fas fa-shield-alt"></i></div><h3>Bank-Grade Security</h3><p>98% of assets in cold wallets, multi-sig protection, and real-time threat monitoring. Your funds are always safe.</p></div>
-      <div class="feat-card"><div class="feat-ico"><i class="fas fa-bolt"></i></div><h3>Lightning Execution</h3><p>Sub-millisecond order matching with 99.99% uptime. Zero downtime during high volatility events.</p></div>
-      <div class="feat-card"><div class="feat-ico"><i class="fas fa-chart-line"></i></div><h3>Advanced Charts</h3><p>Live candlestick charts, 100+ indicators, multiple timeframes, and full drawing tools in one dashboard.</p></div>
-      <div class="feat-card"><div class="feat-ico"><i class="fas fa-coins"></i></div><h3>Deep Liquidity</h3><p>Access to $2B+ liquidity pool ensuring minimal slippage even on large orders up to $10M.</p></div>
-      <div class="feat-card"><div class="feat-ico"><i class="fas fa-headset"></i></div><h3>24/7 Support</h3><p>Dedicated account managers and priority support for all traders, with sub-5 minute response times guaranteed.</p></div>
+      <div class="feat-card"><div class="feat-ico"><i class="fas fa-chart-line"></i></div><h3>Candle chart</h3><p>Seven timeframes from one minute to one week. Move across it to read any candle.</p></div>
+      <div class="feat-card"><div class="feat-ico"><i class="fas fa-sliders-h"></i></div><h3>Three order types</h3><p>Market orders fill at once. Limit and stop orders wait until the price reaches them.</p></div>
+      <div class="feat-card"><div class="feat-ico"><i class="fas fa-list-ol"></i></div><h3>Order book</h3><p>Buyers and sellers on either side of the price, redrawn as it moves.</p></div>
+      <div class="feat-card"><div class="feat-ico"><i class="fas fa-star"></i></div><h3>Watch list</h3><p>Star the coins you follow, then sort by price or by change.</p></div>
+      <div class="feat-card"><div class="feat-ico"><i class="fas fa-coins"></i></div><h3>Earn</h3><p>Set part of your practice balance aside at a sample rate, and take it back when you like.</p></div>
+      <div class="feat-card"><div class="feat-ico"><i class="fas fa-wallet"></i></div><h3>Practice wallet</h3><p>Starts with coins and 25,000 practice dollars. Every trade changes it.</p></div>
     </div>
   </section>
 </div>
@@ -574,8 +588,8 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
       <th onclick="sortMarkets('pair')"># Pair <i class="fas fa-sort"></i></th>
       <th onclick="sortMarkets('price')">Price <i class="fas fa-sort"></i></th>
       <th onclick="sortMarkets('change')">24h % <i class="fas fa-sort"></i></th>
-      <th onclick="sortMarkets('volume')">Volume <i class="fas fa-sort"></i></th>
-      <th onclick="sortMarkets('cap')">Market Cap <i class="fas fa-sort"></i></th>
+      <th onclick="sortMarkets('hi')">Session high <i class="fas fa-sort"></i></th>
+      <th onclick="sortMarkets('lo')">Session low <i class="fas fa-sort"></i></th>
       <th>7d Chart</th>
       <th>Action</th>
     </tr></thead>
@@ -586,11 +600,11 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
 <!-- ══════════════════ EARN ══════════════════ -->
 <div id="earn" class="section">
   <h2>Earn</h2>
-  <p class="sub">Put your crypto to work — stake, lend, and earn yield</p>
+  <p class="sub">Try setting practice coins aside. The rates are samples, not offers.</p>
   <div class="earn-grid" id="earnGrid"></div>
   <div class="hist-section" style="background:var(--card)">
     <div class="hist-head"><h3>Your Positions</h3></div>
-    <table class="hist-table"><thead><tr><th>Asset</th><th>Protocol</th><th>APY</th><th>Staked</th><th>Earned</th><th>Duration</th><th>Action</th></tr></thead>
+    <table class="hist-table"><thead><tr><th>Asset</th><th>Protocol</th><th>APY</th><th>Staked</th><th>Lock-up</th><th>Action</th></tr></thead>
     <tbody id="earnPositions"></tbody></table>
   </div>
 </div>
@@ -598,28 +612,28 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
 <!-- ══════════════════ WALLET ══════════════════ -->
 <div id="wallet-sec" class="section">
   <h2>Wallet</h2>
-  <p class="sub">Manage your portfolio and assets</p>
+  <p class="sub">Your practice balance. None of it is real money.</p>
   <div id="walletNotConnected" style="text-align:center;padding:80px 20px">
     <i class="fas fa-wallet" style="font-size:64px;color:var(--p);margin-bottom:20px;display:block"></i>
-    <h3 style="font-size:24px;margin-bottom:10px">Connect Your Wallet</h3>
-    <p style="color:var(--muted);margin-bottom:28px">Connect a wallet to view your portfolio and manage assets</p>
-    <button class="btn btn-primary" onclick="openWalletModal()"><i class="fas fa-wallet"></i>Connect Wallet</button>
+    <h3 style="font-size:24px;margin-bottom:10px">Open your practice wallet</h3>
+    <p style="color:var(--muted);margin-bottom:28px">It holds coins and 25,000 practice dollars, ready to trade.</p>
+    <button class="btn btn-primary" onclick="connectWallet()"><i class="fas fa-wallet"></i>Open practice wallet</button>
   </div>
   <div id="walletConnectedView" style="display:none">
     <div class="wallet-overview">
       <div class="wal-card wal-bal-card">
         <div class="wal-bal-lbl">Total Portfolio Value</div>
-        <div class="wal-bal-amt" id="walBalAmt">$128,450.75</div>
-        <div class="wal-bal-change" id="walBalChange">↑ +$2,340.50 (+1.86%) today</div>
+        <div class="wal-bal-amt" id="walBalAmt"></div>
+        <div class="wal-bal-change" id="walBalChange"></div>
         <div class="wal-actions">
-          <div class="wact dep" onclick="toast('Deposit coming soon','info')"><i class="fas fa-arrow-down"></i><span>Deposit</span></div>
-          <div class="wact wit" onclick="toast('Withdraw coming soon','info')"><i class="fas fa-arrow-up"></i><span>Withdraw</span></div>
-          <div class="wact swp" onclick="toast('Swap coming soon','info')"><i class="fas fa-exchange-alt"></i><span>Swap</span></div>
-          <div class="wact his" onclick="nav('trade')"><i class="fas fa-history"></i><span>History</span></div>
+          <div class="wact dep" onclick="practiceCash(1000)"><i class="fas fa-arrow-down"></i><span>Add $1,000</span></div>
+          <div class="wact wit" onclick="practiceCash(-1000)"><i class="fas fa-arrow-up"></i><span>Take out $1,000</span></div>
+          <div class="wact swp" onclick="nav('trade');closeWalletModal()"><i class="fas fa-exchange-alt"></i><span>Trade</span></div>
+          <div class="wact his" onclick="nav('trade')"><i class="fas fa-history"></i><span>Orders</span></div>
         </div>
       </div>
       <div class="wal-card">
-        <h4 style="font-size:14px;font-weight:700;margin-bottom:14px">Portfolio Performance</h4>
+        <h4 style="font-size:14px;font-weight:700;margin-bottom:14px">Balance this session</h4>
         <div class="wal-chart-wrap"><canvas id="walChart"></canvas></div>
       </div>
     </div>
@@ -631,7 +645,7 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
 </div>
 
 <!-- WALLET MODAL -->
-<footer class="site-credit">Built by <a href="https://apexcodestudio.com.ng" target="_blank" rel="noopener noreferrer">Apex Code Studio</a></footer>
+<footer class="site-credit">A demo with simulated prices. Nothing here is a real account, an offer or advice. Designed and built by <a href="https://apexcodestudio.com.ng" target="_blank" rel="noopener noreferrer">Apex Code Studio</a></footer>
 
 <div class="wmodal" id="walletModal">
   <div class="wm-box">
@@ -657,6 +671,14 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
   </div>
 </div>
 
+<nav class="tabbar" aria-label="Main">
+  <a href="#home" class="active"><i class="fas fa-home"></i>Home</a>
+  <a href="#trade"><i class="fas fa-chart-line"></i>Trade</a>
+  <a href="#markets"><i class="fas fa-list"></i>Markets</a>
+  <a href="#earn"><i class="fas fa-coins"></i>Earn</a>
+  <a href="#wallet-sec"><i class="fas fa-wallet"></i>Wallet</a>
+</nav>
+
 <!-- TOAST -->
 <div class="toast info" id="toastEl"><i class="fas fa-check-circle"></i><span id="toastMsg">Done</span></div>
 
@@ -665,32 +687,32 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
 //  MARKET DATA
 // ══════════════════════════════════════════
 const COINS=[
-  {id:'btc', pair:'BTC/USDT', name:'Bitcoin',    base:67432.50, chg:5.24,  vol:2400,  cap:1280000, icon:'fab fa-bitcoin',  color:'#f7931a', sym:'BTC'},
-  {id:'eth', pair:'ETH/USDT', name:'Ethereum',   base:3520.75,  chg:3.87,  vol:1200,  cap:420000,  icon:'fab fa-ethereum', color:'#627eea', sym:'ETH'},
-  {id:'sol', pair:'SOL/USDT', name:'Solana',      base:148.32,   chg:-2.14, vol:456,   cap:66000,   icon:'fas fa-sun',      color:'#00ffa3', sym:'SOL'},
-  {id:'bnb', pair:'BNB/USDT', name:'BNB',         base:594.20,   chg:1.45,  vol:380,   cap:88000,   icon:'fas fa-circle',   color:'#f3ba2f', sym:'BNB'},
-  {id:'ada', pair:'ADA/USDT', name:'Cardano',     base:0.5842,   chg:1.23,  vol:234,   cap:20500,   icon:'fas fa-coins',    color:'#0033ad', sym:'ADA'},
-  {id:'dot', pair:'DOT/USDT', name:'Polkadot',    base:7.84,     chg:-0.87, vol:123,   cap:10200,   icon:'fas fa-dot-circle',color:'#e6007a',sym:'DOT'},
-  {id:'avax',pair:'AVAX/USDT',name:'Avalanche',   base:42.15,    chg:4.56,  vol:189,   cap:17400,   icon:'fas fa-mountain', color:'#e84142', sym:'AVAX'},
-  {id:'link',pair:'LINK/USDT',name:'Chainlink',   base:18.45,    chg:2.34,  vol:76,    cap:11200,   icon:'fas fa-link',     color:'#2a5ada', sym:'LINK'},
-  {id:'matic',pair:'MATIC/USDT',name:'Polygon',   base:0.8923,   chg:-1.23, vol:98,    cap:8800,    icon:'fas fa-shapes',   color:'#8247e5', sym:'MATIC'},
-  {id:'uni', pair:'UNI/USDT', name:'Uniswap',     base:12.34,    chg:0.87,  vol:67,    cap:9300,    icon:'fas fa-circle',   color:'#ff007a', sym:'UNI'},
-  {id:'xlm', pair:'XLM/USDT', name:'Stellar',     base:0.1234,   chg:-0.45, vol:44,    cap:3400,    icon:'fas fa-star',     color:'#7dc7e8', sym:'XLM'},
-  {id:'atom',pair:'ATOM/USDT',name:'Cosmos',      base:9.82,     chg:3.12,  vol:88,    cap:3800,    icon:'fas fa-atom',     color:'#2e3148', sym:'ATOM'},
+  {id:'btc', pair:'BTC/USDT', name:'Bitcoin',    base:67432.50, chg:5.24, icon:'fab fa-bitcoin',  color:'#f7931a', sym:'BTC'},
+  {id:'eth', pair:'ETH/USDT', name:'Ethereum',   base:3520.75,  chg:3.87,  icon:'fab fa-ethereum', color:'#627eea', sym:'ETH'},
+  {id:'sol', pair:'SOL/USDT', name:'Solana',      base:148.32,   chg:-2.14,   icon:'fas fa-sun',      color:'#00ffa3', sym:'SOL'},
+  {id:'bnb', pair:'BNB/USDT', name:'BNB',         base:594.20,   chg:1.45,   icon:'fas fa-circle',   color:'#f3ba2f', sym:'BNB'},
+  {id:'ada', pair:'ADA/USDT', name:'Cardano',     base:0.5842,   chg:1.23,   icon:'fas fa-coins',    color:'#0033ad', sym:'ADA'},
+  {id:'dot', pair:'DOT/USDT', name:'Polkadot',    base:7.84,     chg:-0.87,   icon:'fas fa-dot-circle',color:'#e6007a',sym:'DOT'},
+  {id:'avax',pair:'AVAX/USDT',name:'Avalanche',   base:42.15,    chg:4.56,   icon:'fas fa-mountain', color:'#e84142', sym:'AVAX'},
+  {id:'link',pair:'LINK/USDT',name:'Chainlink',   base:18.45,    chg:2.34,   icon:'fas fa-link',     color:'#2a5ada', sym:'LINK'},
+  {id:'matic',pair:'MATIC/USDT',name:'Polygon',   base:0.8923,   chg:-1.23,    icon:'fas fa-shapes',   color:'#8247e5', sym:'MATIC'},
+  {id:'uni', pair:'UNI/USDT', name:'Uniswap',     base:12.34,    chg:0.87,    icon:'fas fa-circle',   color:'#ff007a', sym:'UNI'},
+  {id:'xlm', pair:'XLM/USDT', name:'Stellar',     base:0.1234,   chg:-0.45,    icon:'fas fa-star',     color:'#7dc7e8', sym:'XLM'},
+  {id:'atom',pair:'ATOM/USDT',name:'Cosmos',      base:9.82,     chg:3.12,    icon:'fas fa-atom',     color:'#2e3148', sym:'ATOM'},
 ];
 
 let prices={};     // live prices
 let priceHistory={}; // arrays of recent prices
 let orderHistory=[];
 let walletConnected=false;
-let walletAddress='';
 let currentPair='BTC/USDT';
 let tradeSide='buy';
 let ordType='limit';
 let sortDir={};
 let favs=new Set();
 let mktFilter='all';
-let miniChart=null,mainChart=null,walPerfChart=null;
+let miniChart=null,walPerfChart=null;
+const walHistory=[];
 let sparkCharts={};
 let histFilter='all';
 let tickerData=[];
@@ -712,12 +734,6 @@ function fmtPrice(p){
   if(p>=1)    return '$'+p.toFixed(4);
   return '$'+p.toFixed(6);
 }
-function fmtCompact(n){
-  if(n>=1000000000) return '$'+(n/1000000000).toFixed(2)+'B';
-  if(n>=1000000)    return '$'+(n/1000000).toFixed(1)+'M';
-  if(n>=1000)       return '$'+(n/1000).toFixed(1)+'K';
-  return '$'+n;
-}
 
 // ══════════════════════════════════════════
 //  LIVE PRICE SIMULATION
@@ -730,6 +746,9 @@ function updatePrices(){
     priceHistory[c.pair].push(prices[c.pair]);
     if(priceHistory[c.pair].length>120) priceHistory[c.pair].shift();
   });
+  moveCandles();
+  fillWaiting();
+  walHistory.push(portfolio());if(walHistory.length>90)walHistory.shift();
   refreshUI();
 }
 
@@ -744,7 +763,7 @@ function refreshUI(){
     refreshChartMetas();
   }
   if(document.getElementById('markets').classList.contains('active')) renderMarketsTable();
-  updateSparklines();
+  if(walletConnected&&document.getElementById('wallet-sec').classList.contains('active')) renderWalletSec();
 }
 
 // ══════════════════════════════════════════
@@ -765,13 +784,15 @@ function updateTicker(){
 // ══════════════════════════════════════════
 //  NAV
 // ══════════════════════════════════════════
-function nav(sec){
+const SECS=['home','trade','markets','earn','wallet-sec'];
+const here=()=>SECS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+function nav(sec){if(here()===sec) show(sec);else location.hash=sec;}
+window.addEventListener('hashchange',()=>show(here()));
+function show(sec){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   const el=document.getElementById(sec);
   if(el){el.classList.add('active');}
-  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
-  const map={home:'Home',trade:'Trade',markets:'Markets',earn:'Earn','wallet-sec':'Wallet'};
-  document.querySelectorAll('.nav-links a').forEach(a=>{if(a.textContent.trim()===map[sec])a.classList.add('active');});
+  document.querySelectorAll('.nav-links a,.tabbar a').forEach(a=>{const on=a.hash==='#'+sec;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
   window.scrollTo(0,0);
   if(sec==='trade'){initTrade();}
   if(sec==='markets'){renderMarketsTable();}
@@ -829,24 +850,21 @@ function initTrade(){
 }
 
 function renderTradeStats(){
+  const f=orderHistory.filter(o=>o.status==='completed').length,w=orderHistory.filter(o=>o.status==='pending').length;
   const stats=[
-    {ico:'c1',icon:'fas fa-chart-area',val:fmtPrice(prices['BTC/USDT']),lbl:'BTC/USDT Price',trend:'+5.24%',up:true},
-    {ico:'c2',icon:'fas fa-exchange-alt',val:'$2.4B',lbl:'24h Volume',trend:'+8.3%',up:true},
-    {ico:'c3',icon:'fas fa-wallet',val:'$128,450',lbl:'Portfolio Value',trend:'+24.1%',up:true},
-    {ico:'c4',icon:'fas fa-robot',val:'342',lbl:'Active AI Bots',trend:'+18.7%',up:true},
+    {ico:'c1',icon:'fas fa-chart-area',val:fmtPrice(prices[currentPair]),lbl:currentPair+' price'},
+    {ico:'c2',icon:'fas fa-wallet',val:money(portfolio()),lbl:'Practice balance'},
+    {ico:'c3',icon:'fas fa-check',val:f,lbl:'Orders filled'},
+    {ico:'c4',icon:'fas fa-clock',val:w,lbl:'Orders waiting'},
   ];
   document.getElementById('tradeStats').innerHTML=stats.map(s=>`
     <div class="tstat">
-      <div class="tstat-top"><div class="tstat-ico ${s.ico}"><i class="${s.icon}"></i></div>
-      <span class="tstat-badge ${s.up?'up':'dn'}">${s.up?'↑':'↓'} ${s.trend}</span></div>
+      <div class="tstat-top"><div class="tstat-ico ${s.ico}"><i class="${s.icon}"></i></div></div>
       <div class="tstat-val">${s.val}</div><div class="tstat-lbl">${s.lbl}</div>
     </div>`).join('');
 }
 
-function refreshTradeStats(){
-  const vals=document.querySelectorAll('.tstat-val');
-  if(vals[0]) vals[0].textContent=fmtPrice(prices['BTC/USDT']);
-}
+function refreshTradeStats(){renderTradeStats();}
 
 function renderMktList(){
   const list=document.getElementById('mktList');
@@ -860,7 +878,7 @@ function renderMktList(){
     return`<div class="mkt-item ${sel}" onclick="selectPair('${c.pair}')">
       <div class="mkt-coin">
         <div class="mkt-ico" style="background:${c.color}"><i class="${c.icon}" style="font-size:13px"></i></div>
-        <div><div class="mkt-name">${c.sym}</div><div class="mkt-vol">$${c.vol}M</div></div>
+        <div><div class="mkt-name">${c.sym}</div><div class="mkt-vol">${c.name}</div></div>
       </div>
       <div class="mkt-price">
         <div class="val">${p>=1000?'$'+p.toLocaleString('en',{maximumFractionDigits:2}):'$'+p.toFixed(p>=1?4:6)}</div>
@@ -899,10 +917,10 @@ function refreshChartMetas(){
   const hi=Math.max(...priceHistory[currentPair].slice(-50))*1.002;
   const lo=Math.min(...priceHistory[currentPair].slice(-50))*0.998;
   document.getElementById('chartMetas').innerHTML=`
-    <div class="cmeta ${chg>=0?'pos':'neg'}"><span>24h Change</span><strong>${chg>=0?'+':''}${chg}%</strong></div>
-    <div class="cmeta"><span>24h High</span><strong>${fmtPrice(hi)}</strong></div>
-    <div class="cmeta"><span>24h Low</span><strong>${fmtPrice(lo)}</strong></div>
-    <div class="cmeta"><span>Volume</span><strong>$${c.vol}M</strong></div>`;
+    <div class="cmeta ${chg>=0?'pos':'neg'}"><span>Session change</span><strong>${chg>=0?'+':''}${chg}%</strong></div>
+    <div class="cmeta"><span>Session high</span><strong>${fmtPrice(hi)}</strong></div>
+    <div class="cmeta"><span>Session low</span><strong>${fmtPrice(lo)}</strong></div>
+    <div class="cmeta"><span>Prices</span><strong>Simulated</strong></div>`;
 }
 
 let chartTF='4H';
@@ -913,75 +931,69 @@ function setTF(tf,el){
   rebuildMainChart();
 }
 
-function initMainChart(){
-  const ctx=document.getElementById('mainChart');
-  if(!ctx) return;
-  if(mainChart){mainChart.destroy();mainChart=null;}
-  rebuildMainChart();
-}
-
-function buildCandles(pair,n=80){
-  const hist=priceHistory[pair];
-  const candles=[];
-  const step=Math.max(1,Math.floor(hist.length/n));
-  for(let i=0;i<hist.length-step;i+=step){
-    const slice=hist.slice(i,i+step);
-    const o=slice[0],c2=slice[slice.length-1];
-    const h=Math.max(...slice)*1.003,l=Math.min(...slice)*0.997;
-    candles.push({o,h,l,c:c2});
-  }
-  return candles.slice(-60);
-}
-
-function rebuildMainChart(){
-  const ctx=document.getElementById('mainChart');
-  if(!ctx) return;
-  if(mainChart){mainChart.destroy();mainChart=null;}
-  const candles=buildCandles(currentPair,60);
-  const labels=candles.map((_,i)=>{
-    const tfMap={'1m':1,'5m':5,'15m':15,'1H':60,'4H':240,'1D':1440,'1W':10080};
-    const mins=(tfMap[chartTF]||240)*i;
-    const d=new Date(Date.now()-mins*60000*(60-i));
-    return chartTF==='1D'||chartTF==='1W'?d.toLocaleDateString():d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  });
-  const opens=candles.map(c=>c.o);
-  const highs=candles.map(c=>c.h);
-  const lows=candles.map(c=>c.l);
-  const closes=candles.map(c=>c.c);
-  const upColors=candles.map(c=>c.c>=c.o?'rgba(6,255,165,0.85)':'rgba(255,77,109,0.85)');
-  const borderColors=candles.map(c=>c.c>=c.o?'#06ffa5':'#ff4d6d');
-  mainChart=new Chart(ctx,{
-    type:'bar',
-    data:{labels,datasets:[
-      {label:'Candle',data:candles.map(c=>c.c>=c.o?[c.o,c.c]:[c.c,c.o]),backgroundColor:upColors,borderColor:borderColors,borderWidth:1,borderSkipped:false},
-      {label:'High/Low',data:candles.map(c=>c.h),type:'line',borderColor:'transparent',pointRadius:0,fill:false,yAxisID:'y'},
-      {type:'bar',label:'Lo',data:candles.map(c=>[c.l,c.c>=c.o?c.o:c.c]),backgroundColor:'transparent',borderColor:'transparent',borderWidth:0,borderSkipped:false},
-    ]},
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{
-        label(ctx){
-          const i=ctx.dataIndex;
-          const c=candles[i];
-          return[`O: ${fmtPrice(c.o)}`,`H: ${fmtPrice(c.h)}`,`L: ${fmtPrice(c.l)}`,`C: ${fmtPrice(c.c)}`];
-        }
-      }}},
-      scales:{
-        x:{grid:{color:'rgba(55,65,81,.4)'},ticks:{color:'#9ca3af',font:{size:10},maxRotation:0,maxTicksLimit:10}},
-        y:{grid:{color:'rgba(55,65,81,.4)'},ticks:{color:'#9ca3af',font:{size:10},callback:v=>fmtPrice(v)},position:'right'}
-      }
+/* Candles: each coin and timeframe gets its own run, and the last candle moves with the price. */
+const TF_MIN={'1m':1,'5m':5,'15m':15,'1H':60,'4H':240,'1D':1440,'1W':10080};
+const candleSets={};
+let hoverX=null;
+function candles(){
+  const key=currentPair+chartTF;
+  if(!candleSets[key]){
+    const wild=.0016*Math.pow(TF_MIN[chartTF],.36),out=[];let c=prices[currentPair];
+    for(let i=0;i<72;i++){ // walk back from today's price
+      const o=c*(1-(Math.random()-.48)*2*wild),top=Math.max(o,c),low=Math.min(o,c);
+      out.unshift({o,c,h:top*(1+Math.random()*wild*.8),l:low*(1-Math.random()*wild*.8)});c=o;
     }
+    candleSets[key]=out;
+  }
+  return candleSets[key];
+}
+function moveCandles(){
+  Object.keys(candleSets).forEach(k=>{
+    const p=prices[COINS.find(c=>k.startsWith(c.pair)).pair],last=candleSets[k][71];
+    last.c=p;last.h=Math.max(last.h,p);last.l=Math.min(last.l,p);
   });
 }
-
-function updateMainChart(){
-  if(!mainChart) return;
-  const candles=buildCandles(currentPair,60);
-  const upColors=candles.map(c=>c.c>=c.o?'rgba(6,255,165,0.85)':'rgba(255,77,109,0.85)');
-  mainChart.data.datasets[0].data=candles.map(c=>c.c>=c.o?[c.o,c.c]:[c.c,c.o]);
-  mainChart.data.datasets[0].backgroundColor=upColors;
-  mainChart.update('none');
+function initMainChart(){
+  const cv=document.getElementById('mainChart');
+  if(!cv.dataset.ready){
+    cv.dataset.ready=1;
+    cv.addEventListener('pointermove',e=>{hoverX=e.offsetX;drawChart();});
+    cv.addEventListener('pointerleave',()=>{hoverX=null;drawChart();});
+    new ResizeObserver(drawChart).observe(cv.parentElement);
+  }
+  drawChart();
 }
+function drawChart(){
+  const cv=document.getElementById('mainChart'),box=cv.parentElement,W=box.clientWidth-32,H=box.clientHeight-32;
+  if(W<50||H<50) return;
+  const d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';}
+  const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.font="11px 'JetBrains Mono',monospace";
+  const R=W<480?70:88,B=24,PW=W-R,PH=H-B,all=candles(),n=Math.min(72,Math.floor(PW/(W<480?8:10))),list=all.slice(-n);
+  const hi=Math.max(...list.map(c=>c.h)),lo=Math.min(...list.map(c=>c.l)),pad=(hi-lo)*.08,y=v=>(hi+pad-v)/(hi-lo+2*pad)*PH,step=PW/n;
+  g.strokeStyle='rgba(55,65,81,.5)';g.fillStyle='#9ca3af';g.lineWidth=1;g.textBaseline='middle';
+  for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5,yy=Math.round(y(v))+.5;g.beginPath();g.moveTo(0,yy);g.lineTo(PW,yy);g.stroke();g.fillText(fmtPrice(v),PW+8,yy);}
+  const at=i=>{const t=new Date(Date.now()-(n-1-i)*TF_MIN[chartTF]*6e4);return TF_MIN[chartTF]>=240?t.toLocaleDateString([],{day:'numeric',month:'short'}):t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});};
+  const every=Math.ceil(76/step);g.textAlign='center';
+  for(let i=Math.floor(every/2);i<n;i+=every) g.fillText(at(i),(i+.5)*step,H-8);
+  g.textAlign='left';
+  list.forEach((c,i)=>{
+    const x=(i+.5)*step,col=c.c>=c.o?'#06ffa5':'#ff4d6d',w=Math.max(3,step*.62);
+    g.strokeStyle=g.fillStyle=col;g.beginPath();g.moveTo(x,y(c.h));g.lineTo(x,y(c.l));g.stroke();
+    g.fillRect(x-w/2,Math.min(y(c.o),y(c.c)),w,Math.max(1.5,Math.abs(y(c.o)-y(c.c))));
+  });
+  const last=list[n-1],ly=y(last.c);
+  g.setLineDash([4,4]);g.strokeStyle='#00f5d4';g.beginPath();g.moveTo(0,ly);g.lineTo(PW,ly);g.stroke();g.setLineDash([]);
+  g.fillStyle='#00f5d4';g.fillRect(PW,ly-10,R,20);g.fillStyle='#0b0f1a';g.fillText(fmtPrice(last.c),PW+8,ly);
+  if(hoverX!==null&&hoverX<PW){
+    const i=Math.min(n-1,Math.floor(hoverX/step)),c=list[i],x=(i+.5)*step;
+    g.strokeStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(x,0);g.lineTo(x,PH);g.stroke();
+    const rows=[at(i),'Open  '+fmtPrice(c.o),'High  '+fmtPrice(c.h),'Low   '+fmtPrice(c.l),'Close '+fmtPrice(c.c)],bw=172,bx=x+12+bw>PW?x-12-bw:x+12;
+    g.fillStyle='rgba(17,24,39,.96)';g.fillRect(bx,8,bw,98);g.strokeStyle='#374151';g.strokeRect(bx+.5,8.5,bw,98);
+    rows.forEach((t,k)=>{g.fillStyle=k?'#fff':'#9ca3af';g.fillText(t,bx+12,24+k*17);});
+  }
+}
+const rebuildMainChart=drawChart,updateMainChart=drawChart;
 
 function renderOrderBook(){
   const mid=prices[currentPair]||67432.5;
@@ -1036,10 +1048,10 @@ function setOrdType(t,el){
 function setPct(pct){
   document.querySelectorAll('.pct-btn').forEach(b=>b.classList.remove('active'));
   event.target.classList.add('active');
-  const available=128450;
+  const have=tradeSide==='buy'?holding('USDT').bal:holding(COINS.find(x=>x.pair===currentPair).sym).bal;
   const p=ordType==='market'?prices[currentPair]:parseFloat(document.getElementById('ordPrice').value)||prices[currentPair];
-  const maxAmt=(available*pct/100)/p;
-  document.getElementById('ordAmt').value=maxAmt.toFixed(4);
+  const maxAmt=tradeSide==='buy'?(have*pct/100)/(p*1.0002):have*pct/100;
+  document.getElementById('ordAmt').value=Math.floor(maxAmt*1e4)/1e4;
   calcTotal();
 }
 
@@ -1051,20 +1063,47 @@ function calcTotal(){
   const c=COINS.find(x=>x.pair===currentPair);
   const sym=c?c.sym:'BTC';
   document.getElementById('ordSummary').innerHTML=`
-    <div class="sumrow"><span class="lbl">Available</span><span>${tradeSide==='buy'?'128,450.00 USDT':'1.8542 '+sym}</span></div>
+    <div class="sumrow"><span class="lbl">Available</span><span>${tradeSide==='buy'?money(holding('USDT').bal):holding(sym).bal.toFixed(4)+' '+sym}</span></div>
     <div class="sumrow"><span class="lbl">Order type</span><span>${ordType.charAt(0).toUpperCase()+ordType.slice(1)}</span></div>
     <div class="sumrow"><span class="lbl">Fee (0.02%)</span><span>$${fee.toFixed(4)}</span></div>
     <div class="sumrow"><span class="lbl">Total</span><span style="color:var(--p);font-family:var(--mono)">$${total.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}</span></div>`;
 }
 
+const money=n=>'$'+n.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const valueOf=a=>a.bal*(a.sym==='USDT'?1:prices[a.sym+'/USDT']||0);
+const portfolio=()=>ASSETS.reduce((s,a)=>s+valueOf(a),0)+earnPositions.reduce((s,e)=>s+valueOf({sym:e.asset,bal:e.amt}),0);
+function holding(sym){
+  let a=ASSETS.find(x=>x.sym===sym);
+  if(!a){const c=COINS.find(x=>x.sym===sym);a={ico:c.id,name:c.name,sym,bal:0};ASSETS.push(a);}
+  return a;
+}
+/** Has the market come to this order's price? */
+function reached(o){
+  const now=prices[o.pair];
+  if(o.type==='Market') return true;
+  if(o.type==='Limit') return o.side==='Buy'?now<=o.price:now>=o.price;
+  return o.from<=o.price?now>=o.price:now<=o.price; // stop: the price has crossed the trigger
+}
+function fill(o){
+  const price=o.type==='Limit'?o.price:prices[o.pair],total=price*o.amount,cash=holding('USDT'),coin=holding(o.sym);
+  if(o.side==='Buy'?total*1.0002>cash.bal+1e-6:o.amount>coin.bal+1e-9){o.status='cancelled';renderHistory();toast(`${o.sym} order cancelled: not enough left in your practice wallet`,'err');return;}
+  if(o.side==='Buy'){cash.bal-=total*1.0002;coin.bal+=o.amount;}else{coin.bal-=o.amount;cash.bal+=total*.9998;}
+  o.price=price;o.total=total;o.status='completed';
+  renderHistory();calcTotal();
+  toast(`${o.side==='Buy'?'Bought':'Sold'} ${o.amount} ${o.sym} at ${fmtPrice(price)}`,'ok');
+}
+function fillWaiting(){orderHistory.filter(o=>o.status==='pending'&&reached(o)).forEach(fill);}
+
 let pendingOrder=null;
 function confirmOrder(){
   const price=ordType==='market'?prices[currentPair]:parseFloat(document.getElementById('ordPrice').value)||0;
   const amt=parseFloat(document.getElementById('ordAmt').value)||0;
-  if(!amt||amt<=0){toast('Enter a valid amount','err');return;}
+  if(!amt||amt<=0){toast('Type an amount first','err');return;}
   const total=price*amt;
   const c=COINS.find(x=>x.pair===currentPair);
   const sym=c?c.sym:'BTC';
+  if(tradeSide==='buy'&&total*1.0002>holding('USDT').bal){toast('That is more than your practice dollars','err');return;}
+  if(tradeSide==='sell'&&amt>holding(sym).bal){toast(`You only hold ${holding(sym).bal.toFixed(4)} ${sym}`,'err');return;}
   pendingOrder={pair:currentPair,type:ordType,side:tradeSide,price,amt,total,sym};
   const modal=document.getElementById('confirmModal');
   document.getElementById('cmIco').className='cm-ico '+(tradeSide);
@@ -1092,25 +1131,24 @@ function executeOrder(){
   const o=pendingOrder;
   const now=new Date();
   const ts=`${now.toLocaleDateString()} ${now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;
-  orderHistory.unshift({
-    time:ts,pair:o.pair,type:o.type.charAt(0).toUpperCase()+o.type.slice(1),
-    side:o.side.charAt(0).toUpperCase()+o.side.slice(1),
-    price:o.price,amount:o.amt,total:o.total,status:'completed'
-  });
+  const order={time:ts,pair:o.pair,type:o.type.charAt(0).toUpperCase()+o.type.slice(1),
+    side:o.side.charAt(0).toUpperCase()+o.side.slice(1),price:o.price,amount:o.amt,total:o.total,sym:o.sym,status:'pending',from:prices[o.pair]};
+  orderHistory.unshift(order);
+  if(reached(order)) fill(order);
   closeConfirm();
   document.getElementById('ordAmt').value='';
   calcTotal();
   renderHistory();
-  toast(`${o.side==='buy'?'Bought':'Sold'} ${o.amt} ${o.sym} @ ${fmtPrice(o.price)}`,'ok');
+  if(order.status==='pending') toast(`Order waiting for ${o.sym} to reach ${fmtPrice(o.price)}`,'info');
   pendingOrder=null;
 }
 
 function renderHistory(){
-  const rows=orderHistory.filter(o=>histFilter==='all'||o.status.toLowerCase()===histFilter);
+  const rows=orderHistory.map((o,i)=>({...o,i})).filter(o=>histFilter==='all'||o.status.toLowerCase()===histFilter);
   const tbody=document.getElementById('histBody');
   if(!tbody) return;
   if(!rows.length){tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:32px">No orders yet</td></tr>`;return;}
-  tbody.innerHTML=rows.map((o,i)=>`
+  tbody.innerHTML=rows.map(o=>`
     <tr>
       <td style="color:var(--muted);font-size:12px">${o.time}</td>
       <td><strong>${o.pair}</strong></td>
@@ -1119,8 +1157,8 @@ function renderHistory(){
       <td style="font-family:var(--mono)">${fmtPrice(o.price)}</td>
       <td style="font-family:var(--mono)">${o.amount}</td>
       <td style="font-family:var(--mono)">$${o.total.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
-      <td><span class="sbadge ${o.status==='completed'?'done':o.status==='pending'?'pend':'canc'}">${o.status}</span></td>
-      <td>${o.status==='pending'?`<button onclick="cancelOrder(${i})" style="background:transparent;border:1px solid var(--err);color:var(--err);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">Cancel</button>`:'—'}</td>
+      <td><span class="sbadge ${o.status==='completed'?'done':o.status==='pending'?'pend':'canc'}">${({completed:'Filled',pending:'Waiting',cancelled:'Cancelled'})[o.status]}</span></td>
+      <td>${o.status==='pending'?`<button onclick="cancelOrder(${o.i})" style="background:transparent;border:1px solid var(--err);color:var(--err);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">Cancel</button>`:'-'}</td>
     </tr>`).join('');
 }
 
@@ -1156,12 +1194,12 @@ function toggleFav(id){
   renderMarketsTable();
 }
 function renderMarketsTable(){
-  let data=COINS.map(c=>({...c,price:prices[c.pair],chgPct:((prices[c.pair]-c.base)/c.base*100)}));
+  let data=COINS.map(c=>({...c,price:prices[c.pair],chgPct:((prices[c.pair]-c.base)/c.base*100),hi:Math.max(...priceHistory[c.pair]),lo:Math.min(...priceHistory[c.pair])}));
   if(mktFilter==='fav') data=data.filter(c=>favs.has(c.id));
   if(mktFilter==='gainers') data=data.sort((a,b)=>b.chgPct-a.chgPct).slice(0,6);
   if(mktFilter==='losers') data=data.sort((a,b)=>a.chgPct-b.chgPct).slice(0,6);
   if(sortCol){
-    const map={pair:'pair',price:'price',change:'chgPct',volume:'vol',cap:'cap'};
+    const map={pair:'pair',price:'price',change:'chgPct',hi:'hi',lo:'lo'};
     data.sort((a,b)=>sortAsc?a[map[sortCol]]>b[map[sortCol]]?1:-1:a[map[sortCol]]<b[map[sortCol]]?1:-1);
   }
   const tbody=document.getElementById('mktFullBody');
@@ -1177,8 +1215,8 @@ function renderMarketsTable(){
       </div></td>
       <td style="font-family:var(--mono);font-weight:600">${fmtPrice(c.price)}</td>
       <td><span class="chg ${dir}">${chg>=0?'+':''}${chg}%</span></td>
-      <td style="font-family:var(--mono)">${fmtCompact(c.vol*1000000)}</td>
-      <td style="font-family:var(--mono)">${fmtCompact(c.cap*1000000)}</td>
+      <td style="font-family:var(--mono)">${fmtPrice(c.hi)}</td>
+      <td style="font-family:var(--mono)">${fmtPrice(c.lo)}</td>
       <td style="width:100px"><canvas id="spark-${c.id}" width="100" height="36"></canvas></td>
       <td><button class="btn btn-primary" style="padding:6px 14px;font-size:12px" onclick="event.stopPropagation();nav('trade');setTimeout(()=>selectPair('${c.pair}'),50)">Trade</button></td>
     </tr>`;
@@ -1212,44 +1250,47 @@ function updateSparklines(){
 //  EARN
 // ══════════════════════════════════════════
 const EARN_POOLS=[
-  {ico:'btc',sym:'BTC',name:'Bitcoin Flexible',apy:4.2,badge:'stable',badgeTxt:'Stable',tvl:'$1.2B',minStake:'0.001 BTC',lockup:'None'},
-  {ico:'eth',sym:'ETH',name:'Ethereum Staking',apy:5.8,badge:'hot',badgeTxt:'🔥 Hot',tvl:'$856M',minStake:'0.01 ETH',lockup:'None'},
-  {ico:'sol',sym:'SOL',name:'Solana Validator',apy:7.4,badge:'new',badgeTxt:'New',tvl:'$234M',minStake:'0.1 SOL',lockup:'7 days'},
-  {ico:'usdt',sym:'USDT',name:'USDT Lending',apy:12.5,badge:'hot',badgeTxt:'🔥 Hot',tvl:'$4.1B',minStake:'100 USDT',lockup:'None'},
-  {ico:'bnb',sym:'BNB',name:'BNB Vault',apy:9.1,badge:'stable',badgeTxt:'Stable',tvl:'$678M',minStake:'0.1 BNB',lockup:'30 days'},
-  {ico:'avax',sym:'AVAX',name:'Avalanche Pool',apy:11.3,badge:'new',badgeTxt:'New',tvl:'$89M',minStake:'1 AVAX',lockup:'14 days'},
+  {ico:'btc',sym:'BTC',name:'Bitcoin Flexible',apy:4.2,badge:'stable',badgeTxt:'Stable',minStake:'0.001 BTC',lockup:'None'},
+  {ico:'eth',sym:'ETH',name:'Ethereum Staking',apy:5.8,badge:'hot',badgeTxt:'Popular',minStake:'0.01 ETH',lockup:'None'},
+  {ico:'sol',sym:'SOL',name:'Solana Validator',apy:7.4,badge:'new',badgeTxt:'New',minStake:'0.1 SOL',lockup:'7 days'},
+  {ico:'usdt',sym:'USDT',name:'USDT Lending',apy:12.5,badge:'hot',badgeTxt:'Popular',minStake:'100 USDT',lockup:'None'},
+  {ico:'bnb',sym:'BNB',name:'BNB Vault',apy:9.1,badge:'stable',badgeTxt:'Stable',minStake:'0.1 BNB',lockup:'30 days'},
+  {ico:'avax',sym:'AVAX',name:'Avalanche Pool',apy:11.3,badge:'new',badgeTxt:'New',minStake:'1 AVAX',lockup:'14 days'},
 ];
-const earnPositions=[
-  {asset:'ETH',protocol:'Ethereum Staking',apy:5.8,staked:'2.4 ETH',earned:'0.0342 ETH',dur:'45 days'},
-  {asset:'USDT',protocol:'USDT Lending',apy:12.5,staked:'10,000 USDT',earned:'136.99 USDT',dur:'12 days'},
-];
+const earnPositions=[];
 function renderEarn(){
   document.getElementById('earnGrid').innerHTML=EARN_POOLS.map(p=>`
     <div class="earn-card">
       <span class="earn-badge ${p.badge}">${p.badgeTxt}</span>
       <h3><span class="aico ${p.ico.toLowerCase()}" style="display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;font-size:15px;vertical-align:middle;margin-right:8px">${p.sym[0]}</span>${p.name}</h3>
       <div class="apy">${p.apy}%</div>
-      <div class="apy-lbl">Annual Percentage Yield</div>
+      <div class="apy-lbl">Sample yearly rate</div>
       <div class="earn-meta">
-        <div><div class="mlbl">TVL</div><strong>${p.tvl}</strong></div>
-        <div><div class="mlbl">Min Stake</div><strong>${p.minStake}</strong></div>
+                <div><div class="mlbl">Min Stake</div><strong>${p.minStake}</strong></div>
         <div><div class="mlbl">Lockup</div><strong>${p.lockup}</strong></div>
       </div>
-      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;padding:11px" onclick="toast('Staking ${p.sym} at ${p.apy}% APY — coming soon!','info')">
-        <i class="fas fa-lock"></i> Stake Now
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;padding:11px" onclick="stake('${p.sym}')">
+        <i class="fas fa-lock"></i> Set aside ${p.minStake}
       </button>
     </div>`).join('');
-  document.getElementById('earnPositions').innerHTML=earnPositions.map(p=>`
+  document.getElementById('earnPositions').innerHTML=earnPositions.length?earnPositions.map((p,i)=>`
     <tr>
       <td><strong>${p.asset}</strong></td>
       <td>${p.protocol}</td>
       <td style="color:var(--ok);font-weight:700">${p.apy}%</td>
-      <td style="font-family:var(--mono)">${p.staked}</td>
-      <td style="font-family:var(--mono);color:var(--ok)">${p.earned}</td>
-      <td>${p.dur}</td>
-      <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="toast('Unstake coming soon','info')">Unstake</button></td>
-    </tr>`).join('');
+      <td style="font-family:var(--mono)">${+p.amt.toFixed(4)} ${p.asset}</td>
+      <td>${p.lockup}</td>
+      <td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="unstake(${i})">Take it back</button></td>
+    </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">Nothing set aside yet. Pick a coin above to try it.</td></tr>';
 }
+function stake(sym){
+  const p=EARN_POOLS.find(x=>x.sym===sym),amt=parseFloat(p.minStake),a=holding(sym);
+  if(a.bal<amt){toast(`You need ${p.minStake} first. Buy some on the Trade page.`,'err');return;}
+  a.bal-=amt;const had=earnPositions.find(x=>x.asset===sym);
+  if(had) had.amt+=amt;else earnPositions.push({asset:sym,protocol:p.name,apy:p.apy,amt,lockup:p.lockup});
+  renderEarn();toast(`${p.minStake} set aside`,'ok');
+}
+function unstake(i){const p=earnPositions.splice(i,1)[0];holding(p.asset).bal+=p.amt;renderEarn();toast(`${+p.amt.toFixed(4)} ${p.asset} is back in your wallet`,'ok');}
 
 // ══════════════════════════════════════════
 //  WALLET
@@ -1257,7 +1298,7 @@ function renderEarn(){
 const ASSETS=[
   {ico:'btc',name:'Bitcoin',sym:'BTC',bal:1.8542,price:null},
   {ico:'eth',name:'Ethereum',sym:'ETH',bal:0.9421,price:null},
-  {ico:'usdt',name:'Tether',sym:'USDT',bal:51.15,price:1},
+  {ico:'usdt',name:'Tether',sym:'USDT',bal:25000,price:1},
   {ico:'sol',name:'Solana',sym:'SOL',bal:12.5,price:null},
 ];
 function renderWalletSec(){
@@ -1274,12 +1315,12 @@ function renderWalletSec(){
 function renderAssets(){
   const list=document.getElementById('assetList');
   if(!list) return;
-  list.innerHTML=ASSETS.map(a=>{
+  list.innerHTML=ASSETS.filter(a=>a.bal>0).map(a=>{
     const p=a.sym==='USDT'?1:prices[a.sym+'/USDT']||0;
     const val=a.bal*p;
     return`<div class="asset-row">
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="aico ${a.ico}"><i class="${a.ico==='btc'?'fab fa-bitcoin':a.ico==='eth'?'fab fa-ethereum':a.ico==='sol'?'fas fa-sun':'fas fa-dollar-sign'}"></i></div>
+        <div class="aico ${a.ico}"><i class="${(COINS.find(c=>c.sym===a.sym)||{icon:'fas fa-dollar-sign'}).icon}"></i></div>
         <div><div class="aname">${a.name}</div><div class="asymb">${a.sym}</div></div>
       </div>
       <div class="abal">
@@ -1291,21 +1332,25 @@ function renderAssets(){
   // update total
   const total=ASSETS.reduce((s,a)=>{const p=a.sym==='USDT'?1:prices[a.sym+'/USDT']||0;return s+a.bal*p;},0);
   const walBal=document.getElementById('walBalAmt');
-  if(walBal) walBal.textContent='$'+total.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(walBal) walBal.textContent=money(portfolio());
+  const up=portfolio()-(walHistory[0]||portfolio());
+  document.getElementById('walBalChange').textContent=`${up<0?'Down':'Up'} ${money(Math.abs(up))} this session`;
 }
 function initWalChart(){
   const ctx=document.getElementById('walChart');
-  if(!ctx||walPerfChart) return;
-  const data=genHistory(128000,30,0.01);
+  if(!ctx) return;
+  if(!walHistory.length) walHistory.push(portfolio());
+  if(walPerfChart){walPerfChart.data.labels=walHistory.map(()=>'');walPerfChart.data.datasets[0].data=walHistory;walPerfChart.update('none');return;}
+  const data=walHistory;
   walPerfChart=new Chart(ctx,{
     type:'line',
     data:{
-      labels:Array.from({length:30},(_,i)=>{const d=new Date(Date.now()-((29-i)*24*3600000));return d.toLocaleDateString([],{month:'short',day:'numeric'});}),
+      labels:walHistory.map(()=>''),
       datasets:[{data,borderColor:'#00f5d4',backgroundColor:'rgba(0,245,212,.08)',fill:true,tension:.4,pointRadius:0,borderWidth:2}]
     },
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
       x:{grid:{color:'rgba(55,65,81,.4)'},ticks:{color:'#9ca3af',font:{size:10},maxRotation:0,maxTicksLimit:6}},
-      y:{grid:{color:'rgba(55,65,81,.4)'},ticks:{color:'#9ca3af',font:{size:10},callback:v=>'$'+Math.round(v/1000)+'K'},position:'right'}
+      y:{grid:{color:'rgba(55,65,81,.4)'},ticks:{color:'#9ca3af',font:{size:10},maxTicksLimit:5,callback:v=>'$'+Math.round(v).toLocaleString('en')},position:'right'}
     }}
   });
 }
@@ -1318,74 +1363,60 @@ function openWalletModal(){
   const body=document.getElementById('wModalBody');
   const title=document.getElementById('wModalTitle');
   if(walletConnected){
-    title.textContent='My Wallet';
+    title.textContent='Practice wallet';
     const total=ASSETS.reduce((s,a)=>{const p=a.sym==='USDT'?1:prices[a.sym+'/USDT']||0;return s+a.bal*p;},0);
     body.innerHTML=`
       <div class="wm-connected">
         <div class="wm-bal-block">
-          <div class="lbl">Total Balance</div>
+          <div class="lbl">Practice balance</div>
           <div class="amt">$${total.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
-          <div class="chng">↑ +$2,340.50 (1.86%) today</div>
-          <div class="addr">${walletAddress}</div>
+          <div class="addr">Not real money</div>
         </div>
         <div class="wm-actions2">
-          <div class="wma2 a1" onclick="toast('Deposit coming soon','info')"><i class="fas fa-arrow-down"></i><span>Deposit</span></div>
-          <div class="wma2 a2" onclick="toast('Withdraw coming soon','info')"><i class="fas fa-arrow-up"></i><span>Withdraw</span></div>
-          <div class="wma2 a3" onclick="toast('Swap coming soon','info')"><i class="fas fa-exchange-alt"></i><span>Swap</span></div>
-          <div class="wma2 a4" onclick="nav('trade');closeWalletModal()"><i class="fas fa-history"></i><span>History</span></div>
+          <div class="wma2 a1" onclick="practiceCash(1000)"><i class="fas fa-arrow-down"></i><span>Add $1,000</span></div>
+          <div class="wma2 a2" onclick="practiceCash(-1000)"><i class="fas fa-arrow-up"></i><span>Take out $1,000</span></div>
+          <div class="wma2 a3" onclick="nav('trade');closeWalletModal()"><i class="fas fa-exchange-alt"></i><span>Trade</span></div>
+          <div class="wma2 a4" onclick="nav('trade');closeWalletModal()"><i class="fas fa-history"></i><span>Orders</span></div>
         </div>
         <div class="wm-assets">
           <h4>Assets</h4>
-          ${ASSETS.map(a=>{const p=a.sym==='USDT'?1:prices[a.sym+'/USDT']||0;const val=a.bal*p;
+          ${ASSETS.filter(a=>a.bal>0).map(a=>{const p=a.sym==='USDT'?1:prices[a.sym+'/USDT']||0;const val=a.bal*p;
             return`<div class="asset-row" style="margin-bottom:8px">
               <div style="display:flex;align-items:center;gap:10px">
-                <div class="aico ${a.ico}" style="width:34px;height:34px;font-size:16px"><i class="${a.ico==='btc'?'fab fa-bitcoin':a.ico==='eth'?'fab fa-ethereum':a.ico==='sol'?'fas fa-sun':'fas fa-dollar-sign'}"></i></div>
+                <div class="aico ${a.ico}" style="width:34px;height:34px;font-size:16px"><i class="${(COINS.find(c=>c.sym===a.sym)||{icon:'fas fa-dollar-sign'}).icon}"></i></div>
                 <div><div class="aname" style="font-size:13px">${a.name}</div><div class="asymb" style="font-size:11px">${a.bal.toFixed(4)} ${a.sym}</div></div>
               </div>
               <div class="abal"><div class="v" style="font-size:13px">$${val.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>
             </div>`;}).join('')}
         </div>
-        <button class="disco-btn" onclick="disconnectWallet()"><i class="fas fa-sign-out-alt"></i> Disconnect Wallet</button>
+        <button class="disco-btn" onclick="disconnectWallet()"><i class="fas fa-sign-out-alt"></i> Close practice wallet</button>
       </div>`;
-  } else {
-    title.textContent='Connect Wallet';
-    body.innerHTML=`
-      <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Choose your preferred wallet to connect to Skolzy</p>
-      ${[
-        {key:'metamask',ico:'#f5841f',icon:'fas fa-fire',name:'MetaMask',desc:'Connect to your MetaMask wallet'},
-        {key:'walletconnect',ico:'#3b99fc',icon:'fas fa-qrcode',name:'WalletConnect',desc:'Scan with your mobile wallet'},
-        {key:'coinbase',ico:'#0052ff',icon:'fas fa-circle',name:'Coinbase Wallet',desc:'Connect via Coinbase'},
-        {key:'phantom',ico:'#ab9ff2',icon:'fas fa-ghost',name:'Phantom',desc:'Solana ecosystem wallet'},
-      ].map(w=>`
-        <div class="wopt" onclick="connectWallet('${w.key}')">
-          <div class="wopt-ico" style="background:${w.ico}"><i class="${w.icon}" style="color:#fff"></i></div>
-          <div class="wopt-info"><h5>${w.name}</h5><p>${w.desc}</p></div>
-          <span class="arr"><i class="fas fa-chevron-right"></i></span>
-        </div>`).join('')}`;
-  }
+  } else {connectWallet();return;}
   modal.classList.add('open');
 }
 
 function closeWalletModal(){document.getElementById('walletModal').classList.remove('open');}
 document.addEventListener('click',e=>{if(e.target===document.getElementById('walletModal'))closeWalletModal();});
 
-function connectWallet(type){
+function connectWallet(){
   walletConnected=true;
-  walletAddress='0x'+Array.from({length:40},()=>Math.floor(Math.random()*16).toString(16)).join('');
   document.getElementById('walletBtn').className='wallet-btn connected';
-  document.getElementById('walletText').textContent=walletAddress.slice(0,6)+'...'+walletAddress.slice(-4);
-  closeWalletModal();
-  setTimeout(()=>openWalletModal(),200);
-  toast(`Connected to ${type.charAt(0).toUpperCase()+type.slice(1)}`,'ok');
-  renderWalletSec();
+  document.getElementById('walletText').textContent='Wallet open';
+  toast('Practice wallet open','ok');
+  if(location.hash==='#wallet-sec') renderWalletSec();else nav('wallet-sec');
+}
+function practiceCash(n){
+  const a=holding('USDT');
+  if(a.bal+n<0){toast('You have less than $1,000 in practice dollars','err');return;}
+  a.bal+=n;closeWalletModal();renderWalletSec();toast(n>0?'$1,000 added':'$1,000 taken out','ok');
 }
 
 function disconnectWallet(){
-  walletConnected=false;walletAddress='';
+  walletConnected=false;
   document.getElementById('walletBtn').className='wallet-btn';
-  document.getElementById('walletText').textContent='Connect Wallet';
+  document.getElementById('walletText').textContent='Practice wallet';
   closeWalletModal();
-  toast('Wallet disconnected','info');
+  toast('Practice wallet closed','info');
   renderWalletSec();
 }
 
@@ -1404,10 +1435,6 @@ function toast(msg,type='info'){
   toastTimer=setTimeout(()=>el.classList.remove('show'),3500);
 }
 
-function showNotifs(){
-  toast('No new notifications','info');
-  document.getElementById('notifBadge').style.display='none';
-}
 
 // ══════════════════════════════════════════
 //  BOOT
@@ -1415,14 +1442,7 @@ function showNotifs(){
 window.addEventListener('DOMContentLoaded',()=>{
   updateTicker();
   initHome();
-  // Seed some demo order history
-  const demo=[
-    {time:'2026-04-14 14:32:18',pair:'BTC/USDT',type:'Limit',side:'Buy',price:67200,amount:0.5,total:33600,status:'completed'},
-    {time:'2026-04-14 13:45:22',pair:'ETH/USDT',type:'Market',side:'Sell',price:3510.5,amount:2.0,total:7021,status:'completed'},
-    {time:'2026-04-14 12:18:09',pair:'SOL/USDT',type:'Limit',side:'Buy',price:145.2,amount:10,total:1452,status:'pending'},
-    {time:'2026-04-14 11:02:44',pair:'AVAX/USDT',type:'Stop',side:'Sell',price:40.1,amount:25,total:1002.5,status:'cancelled'},
-  ];
-  orderHistory.push(...demo);
+  if(here()!=='home') show(here());
   // Live updates every 2s
   setInterval(updatePrices,2000);
   // Refresh orderbook more often
