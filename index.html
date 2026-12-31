@@ -378,7 +378,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .tabbar{display:none}
 .ifield input{min-width:0;flex:1}
 .hist-section{overflow-x:auto}
-@media(max-width:1200px){.trade-grid{height:auto}.chart-body{height:440px;flex:none}.mkt-list{max-height:260px}}
+@media(max-width:1200px){.trade-grid{height:auto}.chart-panel{order:-1}.ord-panel{order:0}.trade-grid>:first-child{order:1}.chart-body{height:440px;flex:none}.mkt-list{max-height:260px}}
 @media(max-width:600px){
   body{padding-bottom:72px}
   .tabbar{position:fixed;inset:auto 0 0;z-index:998;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(11,15,26,.97);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
@@ -407,11 +407,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <div class="logo" onclick="nav('home')"><i class="fas fa-cube"></i>Skolzy</div>
       <span class="demo-chip">Demo</span>
       <ul class="nav-links">
-        <li><a class="active" href="#home">Home</a></li>
-        <li><a href="#trade">Trade</a></li>
-        <li><a href="#markets">Markets</a></li>
-        <li><a href="#earn">Earn</a></li>
-        <li><a href="#wallet-sec">Wallet</a></li>
+        <li><a class="active" href="#/home">Home</a></li>
+        <li><a href="#/trade">Trade</a></li>
+        <li><a href="#/markets">Markets</a></li>
+        <li><a href="#/earn">Earn</a></li>
+        <li><a href="#/wallet-sec">Wallet</a></li>
       </ul>
     </div>
     <div class="nav-right">
@@ -673,11 +673,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 </div>
 
 <nav class="tabbar" aria-label="Main">
-  <a href="#home" class="active"><i class="fas fa-home"></i>Home</a>
-  <a href="#trade"><i class="fas fa-chart-line"></i>Trade</a>
-  <a href="#markets"><i class="fas fa-list"></i>Markets</a>
-  <a href="#earn"><i class="fas fa-coins"></i>Earn</a>
-  <a href="#wallet-sec"><i class="fas fa-wallet"></i>Wallet</a>
+  <a href="#/home" class="active"><i class="fas fa-home"></i>Home</a>
+  <a href="#/trade"><i class="fas fa-chart-line"></i>Trade</a>
+  <a href="#/markets"><i class="fas fa-list"></i>Markets</a>
+  <a href="#/earn"><i class="fas fa-coins"></i>Earn</a>
+  <a href="#/wallet-sec"><i class="fas fa-wallet"></i>Wallet</a>
 </nav>
 
 <!-- TOAST -->
@@ -787,14 +787,14 @@ function updateTicker(){
 //  NAV
 // ══════════════════════════════════════════
 const SECS=['home','trade','markets','earn','wallet-sec'];
-const here=()=>SECS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
-function nav(sec){if(here()===sec) show(sec);else location.hash=sec;}
+const here=()=>SECS.includes(location.hash.slice(2))?location.hash.slice(2):'home';
+function nav(sec){if(here()===sec) show(sec);else location.hash='/'+sec;}
 window.addEventListener('hashchange',()=>show(here()));
 function show(sec){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   const el=document.getElementById(sec);
   if(el){el.classList.add('active');}
-  document.querySelectorAll('.nav-links a,.tabbar a').forEach(a=>{const on=a.hash==='#'+sec;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+  document.querySelectorAll('.nav-links a,.tabbar a').forEach(a=>{const on=a.hash==='#/'+sec;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
   window.scrollTo(0,0);
   if(sec==='trade'){initTrade();}
   if(sec==='markets'){renderMarketsTable();}
@@ -1405,7 +1405,7 @@ function connectWallet(){
   document.getElementById('walletBtn').className='wallet-btn connected';
   document.getElementById('walletText').textContent='Wallet open';
   toast('Practice wallet open','ok');
-  if(location.hash==='#wallet-sec') renderWalletSec();else nav('wallet-sec');
+  if(here()==='wallet-sec') renderWalletSec();else nav('wallet-sec');
 }
 function practiceCash(n){
   const a=holding('USDT');
@@ -1446,7 +1446,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   initHome();
   history.scrollRestoration='manual';
   if(here()!=='home') show(here());
-  requestAnimationFrame(()=>window.scrollTo(0,0));
   // Live updates every 2s
   setInterval(updatePrices,2000);
   // Refresh orderbook more often
