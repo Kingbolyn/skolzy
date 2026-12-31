@@ -378,12 +378,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .tabbar{display:none}
 .ifield input{min-width:0;flex:1}
 .hist-section{overflow-x:auto}
+.trade-grid>*,.trade-stats>*,.wallet-overview>*,.earn-grid>*,.hero-content>*{min-width:0}
 @media(max-width:1200px){.trade-grid{height:auto}.chart-panel{order:-1}.ord-panel{order:0}.trade-grid>:first-child{order:1}.chart-body{height:440px;flex:none}.mkt-list{max-height:260px}}
 @media(max-width:600px){
   body{padding-bottom:72px}
   .tabbar{position:fixed;inset:auto 0 0;z-index:998;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(11,15,26,.97);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0 10px;font-size:12px;color:var(--muted);text-decoration:none}
   .tabbar i{font-size:17px}.tabbar a.active{color:var(--p)}
+  .tstat{padding:16px}.tstat-val{font-size:18px!important}.hstat h3{font-size:24px}.wal-actions{grid-template-columns:repeat(2,1fr)!important}
   .navbar{padding:0 14px}.nav-left{gap:30px}.wallet-btn{padding:9px 12px}
   .trade-stats{grid-template-columns:repeat(2,1fr);gap:10px}.chart-body{height:340px;padding:12px}
   .hist-table{min-width:680px}.toast{bottom:88px!important}
@@ -575,23 +577,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- ══════════════════ MARKETS ══════════════════ -->
 <div id="markets" class="section">
   <h2>Markets</h2>
-  <p class="sub">Live prices across 100+ trading pairs</p>
+  <p class="sub">Twelve pairs with simulated prices. Star the ones you follow.</p>
   <div class="mkt-filters">
     <button class="mft active" onclick="setMktFilter('all',this)">All</button>
-    <button class="mft" onclick="setMktFilter('fav',this)">⭐ Favourites</button>
-    <button class="mft" onclick="setMktFilter('gainers',this)">🚀 Top Gainers</button>
-    <button class="mft" onclick="setMktFilter('losers',this)">📉 Top Losers</button>
-    <button class="mft" onclick="setMktFilter('new',this)">🆕 New Listings</button>
+    <button class="mft" onclick="setMktFilter('fav',this)">Favourites</button>
+    <button class="mft" onclick="setMktFilter('gainers',this)">Top Gainers</button>
+    <button class="mft" onclick="setMktFilter('losers',this)">Top Losers</button>
   </div>
   <table class="mkt-full-table">
     <thead><tr>
       <th></th>
       <th onclick="sortMarkets('pair')"># Pair <i class="fas fa-sort"></i></th>
       <th onclick="sortMarkets('price')">Price <i class="fas fa-sort"></i></th>
-      <th onclick="sortMarkets('change')">24h % <i class="fas fa-sort"></i></th>
+      <th onclick="sortMarkets('change')">Change  <i class="fas fa-sort"></i></th>
       <th onclick="sortMarkets('hi')">Session high <i class="fas fa-sort"></i></th>
       <th onclick="sortMarkets('lo')">Session low <i class="fas fa-sort"></i></th>
-      <th>7d Chart</th>
+      <th>This session</th>
       <th>Action</th>
     </tr></thead>
     <tbody id="mktFullBody"></tbody>
@@ -971,7 +972,7 @@ function drawChart(){
   const d=window.devicePixelRatio||1;
   if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';}
   const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.font="11px 'JetBrains Mono',monospace";
-  const R=W<480?70:88,B=24,PW=W-R,PH=H-B,all=candles(),n=Math.min(72,Math.floor(PW/(W<480?8:10))),list=all.slice(-n);
+  const R=W<480?78:92,B=24,PW=W-R,PH=H-B,all=candles(),n=Math.min(72,Math.floor(PW/(W<480?8:10))),list=all.slice(-n);
   const hi=Math.max(...list.map(c=>c.h)),lo=Math.min(...list.map(c=>c.l)),pad=(hi-lo)*.08,y=v=>(hi+pad-v)/(hi-lo+2*pad)*PH,step=PW/n;
   g.strokeStyle='rgba(55,65,81,.5)';g.fillStyle='#9ca3af';g.lineWidth=1;g.textBaseline='middle';
   for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5,yy=Math.round(y(v))+.5;g.beginPath();g.moveTo(0,yy);g.lineTo(PW,yy);g.stroke();g.fillText(fmtPrice(v),PW+8,yy);}
@@ -1337,6 +1338,7 @@ function renderAssets(){
   if(walBal) walBal.textContent=money(portfolio());
   const up=portfolio()-(walHistory[0]||portfolio());
   document.getElementById('walBalChange').textContent=`${up<0?'Down':'Up'} ${money(Math.abs(up))} this session`;
+  document.getElementById('walBalChange').style.color=up<0?'var(--err)':'var(--ok)';
 }
 function initWalChart(){
   const ctx=document.getElementById('walChart');
