@@ -376,6 +376,7 @@ body{font-family:var(--ff);background:var(--bg);color:var(--txt);line-height:1.6
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--p)}
 .chart-body canvas{width:auto!important;touch-action:pan-y;display:block}
 .tabbar{display:none}
+.ifield input{min-width:0;flex:1}
 .hist-section{overflow-x:auto}
 @media(max-width:1200px){.trade-grid{height:auto}.chart-body{height:440px;flex:none}.mkt-list{max-height:260px}}
 @media(max-width:600px){
@@ -449,7 +450,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
               <div class="coin-ico btc"><i class="fab fa-bitcoin"></i></div>
               <div>
                 <div class="coin-name">Bitcoin</div>
-                <div class="coin-sub" id="heroChange">+5.24% ↑</div>
+                <div class="coin-sub" id="heroChange">+0.00% ↑</div>
               </div>
             </div>
             <div class="live-price">
@@ -720,7 +721,8 @@ let tickerData=[];
 // init prices
 COINS.forEach(c=>{
   prices[c.pair]=c.base;
-  priceHistory[c.pair]=genHistory(c.base,60);
+  const h=genHistory(c.base,60,.004),k=c.base/h[59];
+  priceHistory[c.pair]=h.map(p=>p*k); // the run ends on today's price
 });
 
 function genHistory(base,n,volatility=0.015){
@@ -1442,7 +1444,9 @@ function toast(msg,type='info'){
 window.addEventListener('DOMContentLoaded',()=>{
   updateTicker();
   initHome();
+  history.scrollRestoration='manual';
   if(here()!=='home') show(here());
+  requestAnimationFrame(()=>window.scrollTo(0,0));
   // Live updates every 2s
   setInterval(updatePrices,2000);
   // Refresh orderbook more often
